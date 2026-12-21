@@ -1,0 +1,6 @@
+{
+  "name": "MILVITA — SURVIVAL FOOD / DROP 001",
+  "description": "MILVITA Survival Food storefront: ready-to-eat Light 12h, Core 24h, and Vege rations, field test logs, and Shopify-ready Drop 001 launch.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

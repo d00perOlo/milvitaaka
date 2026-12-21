@@ -1,0 +1,213 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-ivory: #F1EEE5;
+  --color-charcoal: #242522;
+  --color-stone: #77776F;
+  --color-softblack: #171816;
+  --color-purewhite: #FFFFFF;
+
+  --color-line-light: #14B8A6;
+  --color-line-core: #FF6B00;
+  --color-line-vege: #B6FF00;
+
+  --font-display: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-archivo: "Archivo", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    font-family: var(--font-sans);
+    background-color: #F1EEE5;
+    color: #242522;
+    font-optical-sizing: auto;
+    font-kerning: normal;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.dark {
+    background-color: #171816;
+    color: #F1EEE5;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.font-condensed {
+  font-family: var(--font-display);
+  letter-spacing: -0.022em;
+  font-kerning: normal;
+}
+
+.type-display-hero {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.25rem, 5vw, 4.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+.type-display-section {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.024em;
+  text-wrap: balance;
+}
+
+.type-display-card {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 1.65vw, 1.5rem);
+  line-height: 1.16;
+  letter-spacing: -0.016em;
+  text-wrap: balance;
+}
+
+.type-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-archivo {
+  font-family: var(--font-archivo);
+  font-kerning: normal;
+}
+
+.type-mono-spec {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-feature-settings: "zero" 1;
+}
+
+.type-prose {
+  font-family: var(--font-sans);
+  font-size: 0.96875rem;
+  line-height: 1.66;
+  max-width: 62ch;
+  letter-spacing: 0.002em;
+  text-wrap: pretty;
+}
+
+html.dark .type-prose {
+  letter-spacing: 0.012em;
+}
+
+.type-prose-dark {
+  font-family: var(--font-sans);
+  font-size: 0.96875rem;
+  line-height: 1.68;
+  max-width: 58ch;
+  letter-spacing: 0.012em;
+  text-wrap: pretty;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Slow Ken Burns zoom for hero slides (GPU compositor only) */
+@keyframes hero-ken-burns {
+  0% {
+    transform: scale3d(1, 1, 1);
+  }
+  100% {
+    transform: scale3d(1.055, 1.055, 1);
+  }
+}
+
+.animate-hero-zoom {
+  will-change: transform;
+  backface-visibility: hidden;
+  animation: hero-ken-burns 6.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-hero-zoom.paused {
+  animation-play-state: paused;
+}
+
+/* Story progress bar animation (6.5s per slide) */
+@keyframes story-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-story-progress {
+  transform-origin: left center;
+  animation: story-progress 6.5s linear forwards;
+}
+
+.animate-story-progress.paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-zoom {
+    animation: none;
+    transform: scale(1);
+  }
+  .animate-story-progress {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  #root {
+    display: none !important;
+  }
+
+  #milvita-print-portal {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+
+  #milvita-print-toolbar {
+    display: none !important;
+  }
+
+  #milvita-print-sheet {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: 2px solid #111111 !important;
+  }
+}
