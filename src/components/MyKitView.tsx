@@ -21,6 +21,7 @@ import {
   KitEnergyRequirementCalculator,
 } from './KitEnergyRequirementCalculator';
 import { KitNutritionSummaryCard } from './KitNutritionSummaryCard';
+import { KitPackVolumeWeightMreCalculator } from './KitPackVolumeWeightMreCalculator';
 import { KitSmartSubstitutions } from './KitSmartSubstitutions';
 import { KitWeightCalculator } from './KitWeightCalculator';
 import { ProductCard } from './ProductCard';
@@ -443,6 +444,14 @@ export function MyKitView({
               quantities={quantities}
               onUpdateQuantity={handleUpdateQuantity}
               onResetCalculator={handleResetCalculator}
+              baseGearKg={baseGearKg}
+              onChangeBaseGearKg={setBaseGearKg}
+            />
+
+            {/* Pack Weight & Volume Calculator vs Military MRE */}
+            <KitPackVolumeWeightMreCalculator
+              savedProducts={savedProducts}
+              quantities={quantities}
               baseGearKg={baseGearKg}
               onChangeBaseGearKg={setBaseGearKg}
             />

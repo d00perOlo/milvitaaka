@@ -131,33 +131,68 @@ interface CartHeaderButtonProps {
   count: number;
   onClick: () => void;
   fullWidth?: boolean;
+  cartTarget?: 'primary' | 'mobile';
 }
 
 export function CartHeaderButton({
   count,
   onClick,
   fullWidth = false,
+  cartTarget,
 }: CartHeaderButtonProps) {
   const prefersReducedMotion = useReducedMotion();
   const prevCountRef = useRef(count);
   const [justAdded, setJustAdded] = useState(false);
+  const [landingPulseKey, setLandingPulseKey] = useState(0);
 
   useEffect(() => {
     if (count > prevCountRef.current) {
       setJustAdded(true);
-      const timer = window.setTimeout(() => setJustAdded(false), 450);
+      const timer = window.setTimeout(() => setJustAdded(false), 620);
       prevCountRef.current = count;
       return () => window.clearTimeout(timer);
     }
     prevCountRef.current = count;
   }, [count]);
 
+  useEffect(() => {
+    let highlightTimer: number | undefined;
+    const handleLanding = () => {
+      setJustAdded(true);
+      setLandingPulseKey((prev) => prev + 1);
+      if (highlightTimer) window.clearTimeout(highlightTimer);
+      highlightTimer = window.setTimeout(() => setJustAdded(false), 450);
+    };
+    window.addEventListener('milvita:cart-land', handleLanding);
+    return () => {
+      window.removeEventListener('milvita:cart-land', handleLanding);
+      if (highlightTimer) window.clearTimeout(highlightTimer);
+    };
+  }, []);
+
   const hasItems = count > 0;
 
   return (
-    <button
+    <motion.button
+      key={landingPulseKey > 0 ? `cart-btn-${landingPulseKey}` : 'cart-btn-init'}
       type="button"
+      data-cart-target={cartTarget}
       onClick={onClick}
+      initial={
+        !prefersReducedMotion && landingPulseKey > 0
+          ? { scale: 1 }
+          : false
+      }
+      animate={
+        !prefersReducedMotion && landingPulseKey > 0
+          ? { scale: [1, 1.1, 0.96, 1] }
+          : { scale: 1 }
+      }
+      transition={
+        prefersReducedMotion
+          ? { duration: 0 }
+          : { duration: 0.34, ease: [0.16, 1, 0.3, 1] }
+      }
       aria-label={
         hasItems
           ? `Otwórz koszyk — ${count} ${count === 1 ? 'produkt' : 'produkty'} w koszyku`
@@ -206,6 +241,6 @@ export function CartHeaderButton({
           </motion.span>
         </AnimatePresence>
       </span>
-    </button>
+    </motion.button>
   );
 }

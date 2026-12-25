@@ -36,6 +36,8 @@ import { RationReviews } from './RationReviews';
 import { RevealHeading } from './Reveal';
 import { BreadcrumbNavigation } from './BreadcrumbNavigation';
 import { RationShareButton } from './RationShareButton';
+import { EnergyDensityMreGauge } from './EnergyDensityMreGauge';
+import { useFlyToCart } from './FlyToCartLayer';
 import { NutritionHighlights } from './NutritionHighlights';
 import { PriceTrendChart } from './PriceTrendChart';
 import {
@@ -111,6 +113,8 @@ export function ProductDetailView({
   const editorial = getEditorialProductMedia(product.id);
   const detailContainerRef = useRef<HTMLDivElement>(null);
   const zoomStageRef = useRef<HTMLDivElement>(null);
+  const addToCartBtnRef = useRef<HTMLButtonElement>(null);
+  const { triggerFlyToCart } = useFlyToCart();
 
   const galleryFrames = useMemo(
     () => [
@@ -498,6 +502,11 @@ export function ProductDetailView({
   );
 
   const handleAdd = () => {
+    triggerFlyToCart({
+      sourceElement: addToCartBtnRef.current,
+      accentColor: product.accentColor,
+      quantity,
+    });
     onAddToCart(product, quantity);
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1400);
@@ -1080,6 +1089,7 @@ export function ProductDetailView({
                 </div>
 
                 <button
+                  ref={addToCartBtnRef}
                   type="button"
                   onClick={handleAdd}
                   className={`flex min-h-[44px] flex-1 items-center justify-center gap-2 px-3 sm:px-5 py-3 text-center text-xs font-semibold uppercase leading-tight tracking-[0.1em] sm:tracking-[0.12em] transition-opacity whitespace-normal sm:whitespace-nowrap ${
@@ -1125,6 +1135,12 @@ export function ProductDetailView({
                   )}
                 </div>
               )}
+
+              <EnergyDensityMreGauge
+                product={product}
+                nutrition={nutrition}
+                onSelectProduct={onSelectProduct}
+              />
             </div>
           </div>
         </div>

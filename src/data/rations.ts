@@ -24,8 +24,8 @@ import core24hFrontPackshotImg from '../assets/images/core_front_packshot_179542
 import core24hBackPackshotImg from '../assets/images/core_back_petrol_1795423654532.jpg';
 const lightFrontPackshotImg = '/assets/aistudio/Taktyczna_racja__ywno_ciowa_Milvita_b4e41a9f.png';
 const lightBackPackshotImg = '/assets/aistudio/Milvita_Light_12H___Racja_terenowa_09bffcd2.png';
-import vegeFrontPackshotImg from '../assets/images/vege_front_packshot_1795423617069.jpg';
-import vegeBackPackshotImg from '../assets/images/vege_back_packshot_1795423620139.jpg';
+const vegeFrontPackshotImg = '/assets/aistudio/1797818633959_75211831.jpg';
+const vegeBackPackshotImg = '/assets/aistudio/1797818674578_a44563e4.jpg';
 
 const collectionTrioPetrolImg = '/assets/aistudio/file_0000000092f88243b451fff93f797d72_0e952df9.png';
 
@@ -325,8 +325,8 @@ export const PRODUCT_LINES: ProductLineInfo[] = [
     image: vegeFrontPackshotImg,
     backImage: vegeBackPackshotImg,
     imageFit: 'contain',
-    alt: 'Opakowanie MILVITA VEGE w kolorze Deep Petrol — przód saszetki roślinnej z limonkowym paskiem, motywem liści i białym logo MILVITA',
-    backAlt: 'Opakowanie MILVITA VEGE w kolorze Deep Petrol — tył saszetki z tabelą wartości odżywczych (2084 kcal), masą netto ~1,05 kg i składem roślinnym',
+    alt: 'Nowe opakowanie racji roślinnej MILVITA VEGE — widok frontowy',
+    backAlt: 'Racja roślinna MILVITA VEGE — widok tylny i specyfikacja opakowania',
     ctaLabel: 'Zobacz VEGE',
     targetSlug: 'milvita-field-kit',
   },
@@ -826,8 +826,8 @@ export const RATION_PRODUCTS: RationProduct[] = [
     closeupImage: vegeBackPackshotImg,
     imageFit: 'contain',
     closeupFit: 'contain',
-    outdoorAlt: 'Opakowanie MILVITA VEGE w kolorze Deep Petrol (przód) z limonkowym paskiem, motywem liści i białym logo MILVITA',
-    closeupAlt: 'Opakowanie MILVITA VEGE w kolorze Deep Petrol (tył) z tabelą wartości odżywczych (2084 kcal), masą netto ~1,05 kg i składem roślinnym',
+    outdoorAlt: 'Nowe opakowanie racji roślinnej MILVITA VEGE — widok frontowy',
+    closeupAlt: 'Racja roślinna MILVITA VEGE — widok tylny i specyfikacja opakowania',
     dropStatus: 'DROP 001',
     components: [
       {

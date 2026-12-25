@@ -8,6 +8,8 @@ import {
 } from '../data/rations';
 import { getEditorialProductMedia } from '../data/editorialMedia';
 import { formatAllergenList } from './AllergenFilter';
+import { EnergyDensityMreGauge } from './EnergyDensityMreGauge';
+import { useFlyToCart } from './FlyToCartLayer';
 import { NutritionCardBadges } from './NutritionHighlights';
 
 export interface ProductCardProps {
@@ -72,6 +74,7 @@ export function ProductCard({
   const [isHovered, setIsHovered] = useState(false);
   const [addedFeedback, setAddedFeedback] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+  const { triggerFlyToCart } = useFlyToCart();
   const nutrition = computeRationNutrition(product);
   const editorial = getEditorialProductMedia(product.id);
 
@@ -98,8 +101,13 @@ export function ProductCard({
             isContain: (product.closeupFit ?? product.imageFit) === 'contain',
           };
 
-  const handleAdd = (e: React.MouseEvent) => {
+  const handleAdd = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
+    triggerFlyToCart({
+      sourceElement: e.currentTarget,
+      accentColor: product.accentColor,
+      quantity: 1,
+    });
     onAddToCart(product);
     setAddedFeedback(true);
     window.setTimeout(() => setAddedFeedback(false), 1200);
@@ -313,6 +321,10 @@ export function ProductCard({
               ? formatAllergenList(product.allergens)
               : 'brak zadeklarowanych'}
           </motion.p>
+
+          <motion.div {...itemMotionProps}>
+            <EnergyDensityMreGauge product={product} nutrition={nutrition} compact />
+          </motion.div>
 
           {onInspectIngredient && (
             <motion.div

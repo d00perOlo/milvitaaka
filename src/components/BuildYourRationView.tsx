@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -37,6 +37,7 @@ import {
 } from './AllergenFilter';
 import { BreadcrumbNavigation } from './BreadcrumbNavigation';
 import { FieldManualGrain, FieldStamp } from './FieldManualPrimitives';
+import { useFlyToCart } from './FlyToCartLayer';
 import { MilvitaCartIcon } from './MilvitaCartIcon';
 import { RationDietFilter, RationDietFilterValue } from './RationDietFilter';
 import { RevealHeading } from './Reveal';
@@ -111,6 +112,8 @@ export function BuildYourRationView({
   const [rationOrderQty, setRationOrderQty] = useState<number>(1);
   const [expandedIngredientsId, setExpandedIngredientsId] = useState<string | null>(null);
   const [addedFeedbackName, setAddedFeedbackName] = useState<string | null>(null);
+  const submitButtonRef = useRef<HTMLButtonElement>(null);
+  const { triggerFlyToCart } = useFlyToCart();
 
   const activeTier = BASE_RATION_TIERS[selectedTierId];
   const summary = useMemo(
@@ -293,6 +296,11 @@ export function BuildYourRationView({
   const handleSubmitCustomRation = () => {
     if (summary.selectedEntries.length === 0 || conflictingSelectedEntries.length > 0) return;
     const customProduct = buildCustomRationProduct(selectedTierId, quantities, customName);
+    triggerFlyToCart({
+      sourceElement: submitButtonRef.current,
+      accentColor: customProduct.accentColor,
+      quantity: rationOrderQty,
+    });
     onAddCustomRationToCart(customProduct, rationOrderQty);
     setAddedFeedbackName(customProduct.name);
   };
@@ -1214,6 +1222,7 @@ export function BuildYourRationView({
                   </div>
 
                   <button
+                    ref={submitButtonRef}
                     type="button"
                     disabled={
                       summary.selectedEntries.length === 0 ||

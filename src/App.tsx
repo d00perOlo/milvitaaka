@@ -9,6 +9,7 @@ import {
   RationProduct,
 } from './data/rations';
 import { CartHeaderButton } from './components/MilvitaCartIcon';
+import { FlyToCartProvider } from './components/FlyToCartLayer';
 import { HeroSlideshow } from './components/HeroSlideshow';
 import { MilvitaSystemSection } from './components/MilvitaSystemSection';
 import { ProductLinesSection } from './components/ProductLinesSection';
@@ -497,7 +498,8 @@ export default function App() {
   }, [route, selectedProduct, activeRawSectionId]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F1EEE5] dark:bg-[#171816] text-[#242522] dark:text-[#F1EEE5] transition-colors duration-200 overflow-x-clip">
+    <FlyToCartProvider>
+      <div className="min-h-screen flex flex-col bg-[#F1EEE5] dark:bg-[#171816] text-[#242522] dark:text-[#F1EEE5] transition-colors duration-200 overflow-x-clip">
       {/* Persistent Sticky Header (desktop + mobile) */}
       <header
         className={`sticky top-0 z-40 print:hidden border-b backdrop-blur-md transition-all duration-200 ${
@@ -691,6 +693,7 @@ export default function App() {
 
             <CartHeaderButton
               count={totalCartItems}
+              cartTarget="primary"
               onClick={() => setIsCartOpen(true)}
             />
 
@@ -716,25 +719,6 @@ export default function App() {
               onSelectProduct={(slug) => navigateTo({ view: 'product', slug })}
               onScrollToSection={scrollToHomeSection}
             />
-
-            {/* 2. MILVITA SYSTEM */}
-            <MilvitaSystemSection
-              onExploreShop={() => navigateTo({ view: 'shop' })}
-              onJumpToTools={() => scrollToHomeSection('system-workspace')}
-            />
-
-            {/* 3. LINIE PRODUKTÓW (LIGHT 12H / CORE 24H / VEGE) */}
-            <ProductLinesSection
-              onSelectProduct={(slug) => navigateTo({ view: 'product', slug })}
-            />
-
-            {/* 3B. ANIMACJA RATION ASSEMBLY */}
-            <RationAssemblySection
-              onSelectProduct={(slug) => navigateTo({ view: 'product', slug })}
-            />
-
-            {/* 4. DLACZEGO MILVITA */}
-            <WhyMilvitaSection />
 
             {/* Katalog głównych kart produktowych */}
             <section
@@ -891,6 +875,25 @@ export default function App() {
                 </p>
               </div>
             </section>
+
+            {/* 2. MILVITA SYSTEM */}
+            <MilvitaSystemSection
+              onExploreShop={() => navigateTo({ view: 'shop' })}
+              onJumpToTools={() => scrollToHomeSection('system-workspace')}
+            />
+
+            {/* 3. LINIE PRODUKTÓW (LIGHT 12H / CORE 24H / VEGE) */}
+            <ProductLinesSection
+              onSelectProduct={(slug) => navigateTo({ view: 'product', slug })}
+            />
+
+            {/* 3B. ANIMACJA RATION ASSEMBLY */}
+            <RationAssemblySection
+              onSelectProduct={(slug) => navigateTo({ view: 'product', slug })}
+            />
+
+            {/* 4. DLACZEGO MILVITA */}
+            <WhyMilvitaSection />
 
             {/* 5. POZNAJ KOMPONENTY */}
             <ComponentsShowcaseSection
@@ -1527,6 +1530,7 @@ export default function App() {
                 </button>
                 <CartHeaderButton
                   count={totalCartItems}
+                  cartTarget="mobile"
                   fullWidth
                   onClick={() => {
                     setMobileMenuOpen(false);
@@ -1573,5 +1577,6 @@ export default function App() {
         sessionDietPreference={homeDietFilter}
       />
     </div>
+    </FlyToCartProvider>
   );
 }
